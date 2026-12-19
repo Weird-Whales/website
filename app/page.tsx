@@ -168,9 +168,11 @@ export default async function Home() {
                 <span className="text-gradient-ww">BUILDING</span>
               </h2>
               <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-                To date, Benyamin has kept all earnings in Ethereum and
-                plans to use it as funding for his next venture - none of
-                it has been spent on physical assets.
+                As of 2026, Benyamin Ahmed has fully exited crypto. He has
+                sold all of his cryptocurrency and NFTs and holds none today:
+                no coins, no wallets, no keys. Everything is now held in
+                traditional banking, set aside securely to fund his next
+                venture.
               </p>
             </div>
           </Reveal>

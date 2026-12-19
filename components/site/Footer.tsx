@@ -15,6 +15,7 @@ const links = [
   { href: routes.external.Etherscan, label: "Etherscan" },
   { href: routes.external.IPFSImage, label: "IPFS" },
   { href: routes.internal.provenance, label: "Provenance" },
+  { href: "/about", label: "About Benyamin" },
 ];
 
 export function Footer() {
@@ -38,19 +39,26 @@ export function Footer() {
                 Links
               </div>
               <ul className="space-y-1.5 text-sm">
-                {links.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {l.label}
-                      <ExternalLink className="h-3 w-3 opacity-60" />
-                    </a>
-                  </li>
-                ))}
+                {links.map((l) => {
+                  const external = !l.href.startsWith("/");
+                  return (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        {...(external && {
+                          target: "_blank",
+                          rel: "noreferrer noopener",
+                        })}
+                        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {l.label}
+                        {external && (
+                          <ExternalLink className="h-3 w-3 opacity-60" />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div>
